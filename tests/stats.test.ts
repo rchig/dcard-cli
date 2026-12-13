@@ -37,3 +37,10 @@ test('rejects malformed json with line number', () => {
 test('rejects non-object rows', () => {
   assert.throws(() => summarizeJsonl('[1,2]', options), /not a JSON object/);
 });
+
+test('handles empty input', () => {
+  const stats = summarizeJsonl('', options);
+  assert.equal(stats.rows, 0);
+  assert.equal(stats.emptyLines, 1);
+  assert.deepEqual(stats.fields, {});
+});
